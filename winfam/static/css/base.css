@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    list-style: none;
+    color: #444444;
+}
+
+#body {
+    background-color: #f0f0f0;
+}
+
+span {
+    color: #2c69c5;
+}
+
+.aside {
+    width: 200px;
+    position: fixed;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #040D58;
+    z-index: 200;
+
+}
+
+.aside .aside-title {
+    font-size: 1.5rem;
+    width: 100%;
+    height: 80px;
+    text-align: center;
+    color: white;
+    margin-bottom: 43px;
+}
+
+.aside .aside-title img {
+    width: 150px;
+    height: 130px;
+}
+
+.aside-main {
+    width: 100%;
+    height: 80%;
+    margin-top: 15px;
+}
+
+.aside-main ul {
+    position: relative;
+}
+
+.aside-main ul li {
+    list-style: none;
+    width: 100%;
+    padding: 7px 10px;
+}
+
+.aside-main ul li:hover {
+    background-color: #0026be;
+    cursor: pointer;
+    border-radius: 18px;
+}
+
+.aside-main ul li i {
+    font-size: 12px;
+    margin-right: 7px;
+    color: #f0f0f0;
+}
+
+.aside-main ul li i:hover {
+    color: #f0f0f0;
+}
+
+.aside-main ul li a {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.aside-main ul li a:hover {
+    color: #f0f0f0;
+    text-decoration: none;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #d2d2d2;
+    border-radius: 50px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #adadad;
+}
+
+/******************************************************************/
+
+
+.dashboard-section {
+    padding-top: 70px;
+    margin-bottom: 40px;
+    margin-left: 30px;
+
+}
+
+.dashboard-nav {
+    float: right;
+    margin-right: 30px;
+    margin-left: 20%;
+    border-radius: 20px;
+    border-bottom: 1px solid grey;
+    position: fixed;
+    z-index: 100;
+}
+
+.dashboard-nav ul {
+    display: flex;
+    justify-content: space-around;
+    background-color: transparent;
+    border-radius: 20px;
+    border-bottom: 1px solid grey;
+}
+
+.dashboard-nav ul li {
+    padding: 7px 10px;
+    border-radius: 5px;
+}
+
+.dashboard-nav ul li a {
+    color: #444444;
+    text-decoration: none;
+    padding: 7px 10px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.dashboard-nav ul li a:hover {
+    background-color: #dddddd;
+    transition: .3s;
+    border-radius: 5px;
+}
+
+/****************************************************************************/
+
+.content {
+    margin-left: 210px;
+}
+
+.record {
+    position: relative;
+    width: 80%;
+    margin-left: 210px;
+    border: 1px solid #cecece;
+    background-color: white;
+}
+
+.record .main {
+    display: flex;
+}
+
+.record-body {
+    padding: 5px 20px;
+    margin: 0 10px;
+    font-size: 12px;
+}
+
+.record .record-body p {
+    font-weight: 600;
+    display: inline-block;
+    font-size: 12px;
+    margin-right: 5px;
+    margin-top: 7px;
+}
+
+.record .record-header {
+    display: flex;
+    justify-content: space-between;
+    background: linear-gradient(#f9f9f9, #ececec);
+    color: #444;
+    padding-left: 10px;
+    align-items: center;
+    text-align: center;
+    padding: 5px 10px;
+}
+
+.record .record-header p {
+    font-weight: 600;
+}
+
+.link {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 210px;
+    margin-top: 10px;
+    margin-right: 70px;
+}
+
+.link a {
+    color: #1149b8;
+    padding: 5px 7px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    border: 1px solid #1149b8;
+
+}
+
+.link a:hover {
+    background-color: #1149b8;
+    color: white;
+}
+
+#delete {
+    border: none;
+    background: linear-gradient(#9c0303, #ff0000);
+    color: white;
+}
+
+#delete:hover {
+    background: linear-gradient(#ff0000, #9c0303);
+}
+
+
+/*****************************************************/
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    font-size: 14px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.pagination a,
+.pagination span {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.pagination a:hover {
+    background-color: #f0f0f0;
+}
+
+.pagination .active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}

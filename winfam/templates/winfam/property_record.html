@@ -1,0 +1,64 @@
+{% extends "base.html" %} 
+
+{% block content %}
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Properties</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  
+
+    <div class="header-form">
+        <h2>Properties</h2>     
+    </div> 
+    <div class="record" style="margin-top:20px">
+        <div class="record-header">
+            <h2 style="font-size:15px">Property Records</h2>
+        </div>
+        <div class="record-body">
+            <p>Property Name: </p>{{property.property_name}}</br>
+            <p>No of Units: </p>{{property.unit_number}}</br>
+            <p>Property Status: </p>{{property.property_status}}</br>
+            <p>Date: </p>{{property.property_date}}</br><br>
+            <hr>
+            <div class="calculations">
+              <p>less 10% = dont you think this section should be kwa properties </p>
+              <p>less garbage = </p>
+              <p>less caretaker = </p>
+              <p>add dec underpay = </p>
+              <p>add deposit = </p>
+              <p>total = </p>
+            </div>  
+        </div>      
+    </div>
+        <div class="link">
+            <div class="a">
+                <a href="{% url 'properties' %}">Back</a>
+                <a href="{% url 'update_properties' property.id %}">Update</a>
+                <a href="">Send a Message</a>
+            </div>
+            <div class="b">   
+                <a href="{% url 'delete_property' property.id%}" id="delete">Delete</a>    
+            </div>
+        
+        </div>
+{% endblock %}

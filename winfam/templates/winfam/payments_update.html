@@ -1,0 +1,121 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Financials</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  
+
+    <div class="dashboard-section">
+
+        <div class="dashboard-nav">
+            <ul>
+                <li><a href="{% url 'invoiceform' %}"><i class="fa-solid fa-money-bill-wave"></i> Invoice</a></li>
+                <li><a href="{% url 'paymentsform' %}"><i class="fa-solid fa-money-bill-wave"></i> Payments</a></li>
+                <li><a href=""><i class="fa-solid fa-money-bill-wave"></i> Expenses</a></li>
+                <li><a href=""><i class="fa-solid fa-money-bill-wave"></i> page 1</a></li>
+                <li><a href=""><i class="fa-solid fa-money-bill-wave"></i> page 1</a></li>
+            </ul>
+        </div>
+        
+    </div>
+    <div class="container">
+        <header class="header-form">
+            <h2 style="font-size:18px">Update Payments Details</h2>
+            <a href="{% url 'payments'%}">Back</a>
+         </header>
+
+         
+         <form action="{% url 'dopaymentsformupdate' payments.id %}" method="POST" class="container-small" style="min-height:300px;">
+            {% csrf_token %}
+            <div class="form-first">
+                <div class="personal-details">
+                    <div class="fields">
+                                            <!-- Property Dropdown -->
+                
+                    <div class="input-field">
+                        <label for="property">Select Property:</label>
+                        <select name="property" id="property" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                            <option value="" selected hidden>Select Property</option>
+                            {% for property in properties %}
+                            <option value="{{ property.id }}" 
+                                {% if property.id == payments.property.id %}selected{% endif %}>
+                                {{ property.property_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <!-- Unit Dropdown -->
+                    <div class="input-field">
+                        <label for="unit">Select Unit:</label>
+                        <select name="unit" id="unit" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                            <option value="" selected hidden>Select Unit</option>
+                            {% for unit in units %}
+                            <option value="{{ unit.id }}"
+                                    {% if unit.id == payments.unit.id %}selected{% endif %}>
+                                {{ unit.unit}}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                        <div class="input-field">
+                            <label for="">Payment option:</label>
+                            <select name="payoption" style="width:50%;height:35px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                                <option value="" selected hidden>Payment Option</option>
+                                <option value="Mpesa" {% if payments.payment_option == "Mpesa" %}selected{% endif %}>Mpesa</option>
+                                <option value="Equity" {% if payments.payment_option == "Equity" %}selected{% endif %}>Equity</option>
+                                <option value="Cash" {% if payments.payment_option == "Cash" %}selected{% endif %}>Cash</option>  
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="">Paid Amount:</label>
+                            <input type="text" placeholder="Paid Amount" name="paidamount" value="{{payments.paid_amount}}">
+                        </div>
+
+                        <div class="input-field">
+                            <label for="" selected hidden>Status:</label>
+                            <select name="paystatus" style="width:50%;height:35px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                                <option value="" selected hidden>Select Status</option>
+                                <option value="Partially Paid" {% if payments.status == "Partially Paid" %}selected{% endif %}>Partially paid</option>
+                                <option value="Fully Paid" {% if payments.status == "Fully Paid" %}selected{% endif %}>Fully paid</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="date">Date:</label>
+                            <input type="date" id="date" name="date" 
+                            value="{{ payments.date|date:'Y-m-d' }}">
+                        </div>
+                </div>
+                <br>   
+            </div>
+            <div class="submit-btn">
+                <input type="submit" name="submit" value="Update" class="submit">
+            </div>
+        </form>
+     </div>
+{% endblock %}

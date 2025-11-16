@@ -1,0 +1,58 @@
+{% extends "base.html" %} 
+
+{% block content %}
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Tenants</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  
+
+    <div class="header-form">
+        <h2>Tenants</h2>     
+    </div> 
+    <div class="record" style="margin-top:20px">
+        <div class="record-header">
+            <h2 style="font-size:15px">Customer Records</h2>
+            <p></p> 
+        </div>
+        <div class="record-body">
+            <p>Property: </p>{{tenant.property}}</br>
+            <p>Unit: </p>{{tenant.unit}}</br>
+            <p>First Name: </p>{{tenant.firstname}}</br>
+            <p>Last Name: </p>{{tenant.lastname}}</br>
+            <p>Phone: </p>{{tenant.phone}}</br>
+            <p>Deposit: </p>{{tenant.deposit}}</br>
+            <p>Date: </p>{{tenant.date}}</br>
+        </div>      
+    </div>
+        <div class="link">
+            <div class="a">
+                <a href="{% url 'tenants' %}">Back</a>
+                <a href="{% url 'update_tenants' tenant.id %}">Update</a>
+                <a href="">Send a Message</a>
+            </div>
+            <div class="b">
+                <a href="{% url 'delete_tenant' tenant.id%}" id="delete"> Delete</a>
+            </div>
+        </div>
+{% endblock %}

@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    list-style: none;
+    color: #444444;
+}
+
+body {
+    background: linear-gradient(to right, #e8e8e8, #d0d0d0);
+}
+
+.container {
+    display: flex;
+    margin-top: 7%;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 10px #bdbdbd;
+    width: 700px;
+    height: 400px;
+}
+
+.sectionone img {
+    height: 400px;
+    width: auto;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+.sectiontwo .logo img {
+    height: 100px;
+    margin-left: 35px;
+}
+
+.sectiontwo form {
+    align-items: center;
+    margin: 10px 30px;
+    padding: 0 20px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.sectiontwo .input-box {
+    margin: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.sectiontwo .input-box i {
+    font-size: 14px;
+    margin-top: 5px;
+    padding-right: 3px;
+}
+
+.sectiontwo .header {
+    margin-left: 40px;
+}
+
+.sectiontwo .input-box input {
+    border-radius: 7px;
+    padding: 5px 10px;
+    border: 1px solid #ededed;
+    font-size: 12px;
+    margin-right: 40px;
+    width: 100%;
+}
+
+.sectiontwo .remember-forget {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 20px;
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+.sectiontwo .btn {
+    width: 80%;
+    background: linear-gradient(#103874, #2c69c5);
+    color: white;
+    margin-top: 30px;
+    border-radius: 10px;
+    padding: 5px 2px;
+    cursor: pointer;
+    outline: none;
+    border: none;
+}
+
+.sectiontwo .btn:hover {
+    background: linear-gradient(#2c69c5, #103874);
+}

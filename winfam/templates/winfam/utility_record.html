@@ -1,0 +1,56 @@
+{% extends "base.html" %} 
+
+{% block content %}
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Utilities</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  
+
+    <div class="header-form">
+        <h2>Properties</h2>     
+    </div> 
+    <div class="record" style="margin-top:20px">
+        <div class="record-header">
+            <h2 style="font-size:15px">Utility Records</h2>
+        </div>
+        <div class="record-body">
+            <p>Property Name: </p>{{utility.property}}</br>
+            <p>Units: </p>{{utility.unit}}</br>
+            <p>Item: </p>{{utility.item}}</br>
+            <p>Previous Reading: </p>{{utility.previous_reading}}</br>
+            <p>Current Reading: </p>{{utility.current_reading}}</br>
+            <p>Date: </p>{{utility.date}}</br>
+        </div>      
+    </div>
+        <div class="link">
+            <div class="a">
+                <a href="{% url 'utilities' %}">Back</a>
+                <a href="{%url 'update_utilities' utility.id%}">Update</a>
+                <a href="">Send a Message</a>
+            </div>
+            <div class="b">   
+              <a href="{% url 'delete_utility' utility.id %}" id="delete">Delete</a>    
+            </div>
+        </div>
+{% endblock %}

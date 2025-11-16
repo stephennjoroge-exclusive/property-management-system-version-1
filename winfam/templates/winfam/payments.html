@@ -1,0 +1,77 @@
+{% extends "base.html" %} {% block content %}
+<div class="header">
+  <div class="logo">
+    <p><i class="bx bx-menu"></i> Payments</p>
+  </div>
+  <div class="intro">
+    <div class="header-links">
+      <div class="messages">
+        <i class="far fa-envelope"></i>
+        <span>0</span>
+      </div>
+      <div class="notifications">
+        <i class="far fa-bell"></i>
+        <span>0</span>
+      </div>
+    </div>
+    <div class="logout">
+      <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+    </div>
+  </div>
+</div>
+
+<div class="table-container">
+  <header class="header-form">
+    <a href="{% url 'tenants'%}">View all</a>
+  </header>
+  <div class="table-section" style="margin-top: 30px; float: none">
+    <header class="header-form">
+      <h2 style="font-size: 18px">Payments</h2>
+      <form action="" method="GET" class="container-smaller">
+        <input
+          type="text"
+          name="q"
+          placeholder="Search..."
+          value="{{ q }}"
+          style="font-size: 12px"
+        />
+      </form>
+      <a href="{% url 'export_payments_excel' %}" class="export-link"
+        >Export to Excel</a
+      >
+      <a href="{% url 'paymentsform'%}">Back</a>
+    </header>
+
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th scope="col" class="table-header">Property</th>
+          <th scope="col" class="table-header">Unit</th>
+          <th scope="col" class="table-header">Paid Amount</th>
+          <th scope="col" class="table-header">Payment Option</th>
+          <th scope="col" class="table-header">Status</th>
+          <th scope="col" class="table-header">Date</th>
+          <th scope="col" class="table-header">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if payments %} {% for payments in payments %}
+        <tr>
+          <td>{{payments.property}}</td>
+          <td>{{payments.unit}}</td>
+          <td>{{payments.paid_amount}}</td>
+          <td>{{payments.payment_option}}</td>
+          <td>{{payments.status}}</td>
+          <td>{{payments.date}}</td>
+          <td>
+            <a href="{% url 'payments_record' payments.id %}"
+              >View all <i class="fas fa-arrow-right"></i
+            ></a>
+          </td>
+        </tr>
+        {% endfor%} {% endif%}
+      </tbody>
+    </table>
+  </div>
+  {% endblock %}
+</div>

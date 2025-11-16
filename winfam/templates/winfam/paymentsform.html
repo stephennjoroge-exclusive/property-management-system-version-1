@@ -1,0 +1,159 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Financials</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  
+
+    <div class="dashboard-section">
+
+        <div class="dashboard-nav">
+            <ul>
+                <li><a href="{% url 'invoiceform' %}"><i class="fa-solid fa-money-bill-wave"></i> Invoice</a></li>
+                <li><a href="{% url 'paymentsform' %}"><i class="fa-solid fa-money-bill-wave"></i> Payments</a></li>
+                <li><a href=""><i class="fa-solid fa-money-bill-wave"></i> Expenses</a></li>
+                <li><a href=""><i class="fa-solid fa-money-bill-wave"></i> page 1</a></li>
+                <li><a href=""><i class="fa-solid fa-money-bill-wave"></i> page 1</a></li>
+            </ul>
+        </div>
+        
+    </div>
+    <div class="container">
+        <header class="header-form">
+            <h2 style="font-size:18px">Payments</h2>
+            <a href="{% url 'payments'%}">View all</a>
+         </header>
+    
+         <form action="{% url 'paymentsform' %}"method="POST" class="container-small" style="min-height:300px;" >
+            {% csrf_token %}
+            <div class="form-first">
+                <div class="personal-details">
+                    <div class="fields">
+                                            <!-- Property Dropdown -->
+                
+                    <div class="input-field">
+                        <label for="property">Select Property:</label>
+                        <select name="property" id="property" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                            <option value="" selected hidden>Select Property</option>
+                            {% for each_prop in properties %}
+                                <option value="{{ each_prop.id }}">{{ each_prop.property_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <!-- Unit Dropdown -->
+                    <div class="input-field">
+                        <label for="unit">Select Unit:</label>
+                        <select name="unit" id="unit" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                            <option value="" selected hidden>Select Unit</option>
+                        </select>
+                    </div>
+                    
+                        <div class="input-field">
+                            <label for="">Payment option:</label>
+                            <select name="payoption" style="width:50%;height:35px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                                <option value="" selected hidden>Payment Option</option>
+                                <option value="Mpesa">Mpesa</option>
+                                <option value="Equity">Equity</option>
+                                <option value="Cash">Cash</option>  
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="">Paid Amount:</label>
+                            <input type="text" placeholder="Paid Amount" name="paidamount">
+                        </div>
+
+                        <div class="input-field">
+                            <label for="">Status:</label>
+                            <select name="paystatus" style="width:50%;height:35px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                                <option value="" selected hidden>Select Status</option>
+                                <option value="Partialy Paid">Partially paid</option>
+                                <option value="Fully Paid">Fully paid</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-field">
+                            <label for="">Date:</label>
+                            <input type="date" name="date">
+                        </div>
+                </div>
+                <br>   
+            </div>
+            <div class="submit-btn">
+                <input type="submit" name="submit" value="Save" class="submit">
+            </div>
+            <div class="submit-btn">
+                    <input type="submit" name="submit" value="Save & Add New" class="submit">
+             </div>
+        </form>
+     </div>
+
+     <script>
+        document.getElementById('property').addEventListener('change', function() {
+            var propertyId = this.value;
+        
+            if (propertyId) {
+                fetch("{% url 'tenantsform' %}?property_id=" + propertyId, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    var unitSelect = document.getElementById('unit');
+                    unitSelect.innerHTML = '<option value="" selected hidden>Select Unit</option>';
+                    
+                    if (data.units.length > 0) {
+                        data.units.forEach(unit => {
+                            var option = document.createElement('option');
+                            option.value = unit.id;
+                            option.textContent = unit.name;
+                            unitSelect.appendChild(option);
+                        });
+                    } else {
+                        var option = document.createElement('option');
+                        option.textContent = "No units available";
+                        option.disabled = true;
+                        unitSelect.appendChild(option);
+                    }
+                })
+                .catch(error => console.log('Error fetching units:', error));
+            }
+        });
+        
+    </script>
+{% endblock %}
+
+        
+
+
+
+
+
+
+

@@ -1,0 +1,154 @@
+.dashboard-main {
+    margin-left: 220px;
+    padding-top: 40px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 260px);
+    width: 100%;
+
+}
+
+.cards .box {
+    height: 100px;
+    border-radius: 5px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin: 5px;
+    box-shadow: 0 10px 10px rgb(194, 194, 194);
+    cursor: pointer;
+}
+
+.cards .box .content1 {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cards .box .content1 h1 {
+    color: #f8f8f8;
+    font-size: 1rem;
+    margin-top: 20px;
+}
+
+.cards .box .content2 h1 {
+    color: #f8f8f8;
+    font-size: 1.2rem;
+}
+
+.cards .box .content1 i {
+    margin-top: 15px;
+    color: #f8f8f8;
+    font-size: 2.3rem;
+    opacity: .7;
+}
+
+.cards .box .content2 {
+    margin-top: 15px;
+    color: #f8f8f8;
+}
+
+.main-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    flex-wrap: wrap;
+
+}
+
+.chart {
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+}
+
+.main-container .page-main {
+    width: 70%;
+    background-color: white;
+    border-radius: 5px;
+    padding: 5px;
+    height: 230px;
+    position: relative;
+}
+
+.main-container .main-article {
+    width: 28%;
+    margin-right: 10px;
+    padding: 5px;
+    background-color: white;
+    border-radius: 5px;
+    height: 230px;
+    position: relative;
+}
+
+.tenant-main-dashboard {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.tenants-dashboard {
+    width: 70%;
+    background-color: white;
+    border-radius: 5px;
+    padding: 20px;
+    height: 230px;
+    overflow: scroll;
+}
+
+.tenants-dashboard .table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+
+}
+
+.tenants-dashboard .table .table-header {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #e3e3e3;
+    color: #0f0f0f;
+}
+
+.tenants-dashboard tr td {
+    padding: 4px 15px;
+    outline: none;
+    text-align: center;
+}
+
+.tenants-dashboard tr:nth-child(even) {
+    background-color: #fff;
+}
+
+.tenants-dashboard-article {
+    width: 28%;
+    margin-right: 10px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 5px;
+    height: 230px;
+    overflow: scroll;
+}
+
+.tenants-dashboard-article .table-header {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #e3e3e3;
+    color: #0f0f0f;
+    text-align: start;
+}
+
+.tenants-dashboard-article tr:nth-child(even) {
+    background-color: #fff;
+}
+
+.tenants-dashboard-article tr td {
+    padding: 4px 15px;
+    outline: none;
+    font-size: 12px;
+}

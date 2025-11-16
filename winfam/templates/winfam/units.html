@@ -1,0 +1,119 @@
+{% extends "base.html" %} {% block content %}
+<div class="header">
+  <div class="logo">
+    <p><i class="bx bx-menu"></i> Dashboard</p>
+  </div>
+  <div class="intro">
+    <div class="header-links">
+      <div class="messages">
+        <i class="far fa-envelope"></i>
+        <span>0</span>
+      </div>
+      <div class="notifications">
+        <i class="far fa-bell"></i>
+        <span>0</span>
+      </div>
+    </div>
+    <div class="logout">
+      <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+    </div>
+  </div>
+</div>
+
+<div class="table-container">
+  <header class="header-form">
+    <h2>Unit</h2>
+    <a href="{% url 'units'%}">View all</a>
+  </header>
+  <div class="table-section">
+    <header class="header-form">
+      <h2 style="font-size: 18px">Units</h2>
+      <form action="" method="GET" class="container-smaller">
+        <input
+          type="text"
+          name="q"
+          placeholder="Search..."
+          value="{{ q }}"
+          style="font-size: 12px"
+        />
+      </form>
+      <a href="{% url 'export_units_excel' %}" class="export-link"
+        >Export to Excel</a
+      >
+      <a href="{% url 'unitform'%}">Back</a>
+    </header>
+
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th scope="col" class="table-header"></th>
+          <th scope="col" class="table-header">Select Property</th>
+          <th scope="col" class="table-header">Unit ID/Name</th>
+          <th scope="col" class="table-header">Rent Amount</th>
+          <th scope="col" class="table-header">Unit Status</th>
+          <th scope="col" class="table-header">Date</th>
+          <th scope="col" class="table-header">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%if unit_all%} {% for unit in unit_all %}
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td>{{ unit.property }}</td>
+          <td>{{ unit.unit }}</td>
+          <td>{{ unit.rent_amount }}</td>
+          <td>{{ unit.status }}</td>
+          <td>{{ unit.date}}</td>
+          <td>
+            <a href="{% url 'unit_record' unit.id %}"
+              >View all <i class="fas fa-arrow-right"></i
+            ></a>
+          </td>
+        </tr>
+        {% endfor%} {% else %}
+        <tr>
+          <td colspan="8">No Match Found.</td>
+        </tr>
+        {% endif%}
+      </tbody>
+    </table>
+    {% comment %} {{units_p}}<br />
+    Has previous : {{units_p.has_previous}}<br />
+    Has next: {{units_p.has_next}}<br />
+    current:{{units_p.number}} {{units_p.paginator.num_pages}} {% endcomment %}
+
+    <div class="pagination">
+      {% if unit_all.has_previous %}
+      <a href="?q={{ q }}&page=1" aria-label="Go to first page"
+        >&laquo; First</a
+      >
+      <a
+        href="?q={{ q }}&page={{ unit_all.previous_page_number }}"
+        aria-label="Go to previous page"
+        >Previous</a
+      >
+      {% endif %}
+      <span class="current" aria-current="page"
+        >Page {{ unit_all.number }} of {{ unit_all.paginator.num_pages }}.</span
+      >
+      {% if unit_all.has_next %}
+      <a
+        href="?q={{ q }}&page={{ unit_all.next_page_number }}"
+        aria-label="Go to next page"
+        >Next</a
+      >
+      <a
+        href="?q={{ q }}&page={{ unit_all.paginator.num_pages }}"
+        aria-label="Go to last page"
+        >Last &raquo;</a
+      >
+      {% endif %}
+    </div>
+    <hr />
+    <div class="calculations">
+      <p>Total Number of Units =</p>
+      <p>Total Number of Units =</p>
+    </div>
+  </div>
+  {% endblock %}
+</div>

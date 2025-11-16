@@ -1,0 +1,77 @@
+{% extends "base.html" %} {% block content %}
+<div class="header">
+  <div class="logo">
+    <p><i class="bx bx-menu"></i> Invoice</p>
+  </div>
+  <div class="intro">
+    <div class="header-links">
+      <div class="messages">
+        <i class="far fa-envelope"></i>
+        <span>0</span>
+      </div>
+      <div class="notifications">
+        <i class="far fa-bell"></i>
+        <span>0</span>
+      </div>
+    </div>
+    <div class="logout">
+      <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+    </div>
+  </div>
+</div>
+
+<div class="table-container">
+  <header class="header-form">
+    <a href="{% url 'tenants'%}">View all</a>
+  </header>
+  <div class="table-section" style="margin-top: 30px; float: none">
+    <header class="header-form">
+      <h2 style="font-size: 18px">Invoice</h2>
+      <form action="" method="GET" class="container-smaller" style="100%">
+        <input
+          type="text"
+          name="q"
+          placeholder="Search..."
+          value="{{ q }}"
+          style="font-size: 12px"
+        />
+      </form>
+      <a href="{% url 'export_invoice_excel' %}" class="export-link"
+        >Export to Excel</a
+      >
+      <a href="{% url 'invoiceform'%}">Back</a>
+    </header>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="table-header">Property</th>
+          <th scope="col" class="table-header">Unit</th>
+          <th scope="col" class="table-header">Payment Option</th>
+          <th scope="col" class="table-header">Invoice Amount</th>
+          <th scope="col" class="table-header">Invoice Status</th>
+          <th scope="col" class="table-header">Invoice Date</th>
+          <th scope="col" class="table-header">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for invoice in invoice %}
+        <tr>
+          <td>{{invoice.property}}</td>
+          <td>{{invoice.unit}}</td>
+          <td>{{invoice.payment_option}}</td>
+          <td>{{invoice.invoice_amount}}</td>
+          <td>{{invoice.invoice_status}}</td>
+          <td>{{invoice.invoice_date}}</td>
+          <td>
+            <a href="{% url 'invoice_record' invoice.id %}"
+              >View all <i class="fas fa-arrow-right"></i
+            ></a>
+          </td>
+        </tr>
+        {% endfor%}
+      </tbody>
+    </table>
+  </div>
+  {% endblock %}
+</div>

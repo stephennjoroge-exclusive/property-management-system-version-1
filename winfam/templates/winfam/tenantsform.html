@@ -1,0 +1,150 @@
+{% extends "base.html" %} 
+{% block content %}
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Tenants</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-section">
+
+    <div class="dashboard-nav">
+        <ul>
+            <li><a href=""><i class='far fa-id-card'></i></i> page 1</a></li>
+            <li><a href=""><i class='far fa-id-card'></i></i> page 2</a></li>
+            <li><a href=""><i class='far fa-id-card'></i></i> page 3</a></li>
+            <li><a href=""><i class='far fa-id-card'></i></i> page 4</a></li>
+            <li><a href=""><i class='far fa-id-card'></i></i> page 5</a></li>
+        </ul>
+    </div>
+    
+</div>
+
+<div class="container" style="width:50%; ">
+    <header class="header-form">
+        <h2 style="font-size:18px">Tenant</h2>
+       <a href="{% url 'tenants'%}">View All</a>
+    </header>
+
+    <form action="{% url 'tenantsform' %}" method="POST" >
+        {% csrf_token %}
+        <div class="form-first">
+            <div class="personal-details">
+                <div class="fields">
+                    <!-- Property Dropdown -->
+                    <div class="input-field">
+                        <label for="property">Select Property:</label>
+                        <select name="tproperty" id="property" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                            <option value="" selected hidden>Select Property</option>
+                            {% for each_prop in properties %}
+                                <option value="{{ each_prop.id }}">{{ each_prop.property_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="unit">Select Unit:</label>
+                        <select name="tunit" id="unit" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                            <option value="" selected hidden>Select Unit</option>
+                        </select>
+                    </div>
+
+                    <!-- First Name -->
+                    <div class="input-field">
+                        <label for="firstname">First Name:</label>
+                        <input type="text" id="firstname" name="tfirstname" placeholder="Enter first name">
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="input-field">
+                        <label for="lastname">Last Name:</label>
+                        <input type="text" id="lastname" name="tlastname" placeholder="Enter last name">
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="input-field">
+                        <label for="phone">Phone:</label>
+                        <input type="text" id="phone" name="tphone" placeholder="Enter phone number">
+                    </div>
+
+                    <!-- Rent Payable -->
+                    <div class="input-field">
+                        <label for="deposit">Rent Payable:</label>
+                        <input type="text" id="deposit" name="tdeposit" placeholder="Enter rent payable">
+                    </div>
+
+                    <!-- Date -->
+                    <div class="input-field">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" name="tdate">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br><br>
+        <!-- Submit Buttons -->
+        <div class="submit-btn">
+            <input type="submit" name="submit" value="Save" class="submit">
+        </div>
+        <div class="submit-btn">
+            <input type="submit" name="submit" value="Save & Add New" class="submit">
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('property').addEventListener('change', function() {
+        var propertyId = this.value;
+    
+        if (propertyId) {
+            fetch("{% url 'tenantsform' %}?property_id=" + propertyId, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                var unitSelect = document.getElementById('unit');
+                unitSelect.innerHTML = '<option value="" selected hidden>Select Unit</option>';
+                
+                if (data.units.length > 0) {
+                    data.units.forEach(unit => {
+                        var option = document.createElement('option');
+                        option.value = unit.id;
+                        option.textContent = unit.name;
+                        unitSelect.appendChild(option);
+                    });
+                } else {
+                    var option = document.createElement('option');
+                    option.textContent = "No units available";
+                    option.disabled = true;
+                    unitSelect.appendChild(option);
+                }
+            })
+            .catch(error => console.log('Error fetching units:', error));
+        }
+    });
+    
+</script>
+{% endblock %}
+

@@ -1,0 +1,88 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Properties</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  
+
+    <div class="dashboard-section">
+
+        <div class="dashboard-nav">
+            <ul>
+                <li><a href="{% url 'propertyform'%}"><i class="fa-solid fa-money-bill-wave"></i> Property</a></li>
+                <li><a href="{% url 'unitform'%}"><i class="fa-solid fa-money-bill-wave"></i> Units</a></li>
+                <li><a href="{% url 'utilitiesform'%}"><i class="fa-solid fa-money-bill-wave"></i> Utilites</a></li>
+                <li><a href=""><i class="fa-solid fa-money-bill-wave"></i> Maintainance</a></li>
+            </ul>
+        </div>
+        
+    </div>
+    <div class="container">
+        <header class="header-form">
+            <h2 style="font-size:18px">Update Property Details</h2>
+            <a href="{% url 'properties'%}">Back</a>
+         </header>
+    
+         <form action="{% url 'dopropertyformupdate' property.id %}" method="POST" class="container-small" style="min-height:230px;font-size:12px">
+            {% csrf_token %}
+            <div class="form-first">
+                <div class="personal-details">
+                    <div class="fields">
+                        <div class="input-field">
+                            <label for="">Property Name:</label>
+                            <input type="text" placeholder="Select Property" name="propertyname" value="{{ property.property_name }}">
+                        </div>
+                        <!-- Unit Dropdown -->
+                        <div class="input-field">
+                            <label for="">No of Units:</label>
+                            <input type="number" placeholder="No of Units" name="unitnumber" value="{{property.unit_number}}">
+                        </div>
+
+                        <div class="input-field">
+                            <label for="">Status:</label>
+                            <select name="propertystatus" style="width:50%;height:35px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                                <option value="" selected hidden>Select Status</option>
+                                <option value="Available" {% if property.property_status == "Available" %}selected{% endif %}>Available</option>
+                                <option value="Occupied" {% if property.property_status == "Occupied" %}selected{% endif %}>Occupied</option>
+                                <option value="Under Maintenance" {% if property.property_status == "Under Maintenance" %}selected{% endif %}>Under Maintenance</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="">Date:</label>
+                            <input type="date" name="propertydate" id="propertydate" value="{{ property.property_date|date:'Y-m-d' }}" required>
+                        </div>
+                </div>
+                <br> <br> 
+            </div>
+            <div class="submit-btn">
+                <input type="submit" name="submit" value="Update" class="submit">
+            </div>
+        </form>
+     </div>
+{% endblock %}
+
+        
+

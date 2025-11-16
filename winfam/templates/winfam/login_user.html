@@ -1,0 +1,45 @@
+{% include "login_user.html" %}
+{% load static %}
+{% block content %}
+
+<center>
+    <div class="container">
+        <div class="sectionone">
+            <img src="{% static 'img/house (1).jpg'%}" alt="">
+        </div>
+        <div class="sectiontwo">
+            <div class="intro">
+                <center>
+                    <div class="logo">
+                        <img src="{% static 'img/winfam.png'%}" alt="">
+                    </div>
+                    <div class="header">
+                        <h1 style="font-size:1.5rem;margin-bottom:10px">Welcome Back</h1>
+                        <p style="font-size:14px">Winfam<span style="color: #5559d8;">Properties</span></p>
+                    </div>
+               
+            </div>
+           
+                <form action="{% url 'login_user'%}" method="POST">
+                    {% csrf_token %}
+                   <div class="input-box">
+                       <span class="icon"><i class='bx bxs-user'></i></span>
+                       <input type="text" required name="username" placeholder="Username" >  
+                   </div>
+                   <div class="input-box">
+                       <span class="icon"><i class='bx bxs-lock-alt'></i></span>
+                       <input type="password" required name="password" placeholder="Password"> 
+                   </div>
+                   <div class="remember-forget">
+                       <label><input type="checkbox"> Remember Me</label>
+                       <a href="">Forget Password</a>
+                   </div>
+                   <input type="submit" class="btn" value="login">
+               </form>
+</center>
+            
+        </div>
+    </div>
+</center>
+
+{% endblock %}

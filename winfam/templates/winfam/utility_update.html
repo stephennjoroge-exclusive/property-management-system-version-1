@@ -1,0 +1,105 @@
+{% extends "base.html" %} 
+
+{% block content %}
+
+<div class="header">
+    <div class="logo">
+      <p><i class="bx bx-menu"></i> Properties</p>
+    </div>
+    <div class="intro">
+      <div class="search">
+        <input type="search" placeholder="Search..." />
+        <button type="submit">Search</button>
+      </div>
+      <div class="header-links">
+        <div class="messages">
+          <i class='far fa-envelope'></i>
+          <span>0</span>
+        </div>
+        <div class="notifications">
+          <i class="far fa-bell"></i>
+          <span>0</span>
+        </div>
+      </div>
+      <div class="logout">
+        <a href="{% url 'login_user' %}"><i class="fa fa-sign-out"></i>Logout</a>
+      </div>
+    </div>
+  </div>
+  
+    <div class="dashboard-section">
+
+        <div class="dashboard-nav">
+            <ul>
+                <li><a href="{% url 'propertyform' %}"><i class='fas fa-home'></i> Property</a></li>
+                <li><a href="{% url 'unitform' %}"><i class='fas fa-home'></i> Unit</a></li>
+                <li><a href="{% url 'utilitiesform' %}"><i class='fas fa-home'></i> Utilities</a></li>
+                <li><a href=""><i class='fas fa-home'></i> Maintainance</a></li>
+            </ul>
+        </div>  
+    </div>
+    <div class="container">
+        <header class="header-form">
+            <h2 style="font-size:18px">Update Utilities Details</h2>
+            <a href="{% url 'utilities'%}">Back</a>
+         </header>
+    
+         <form action="{% url 'doutilityformupdate' utility.id %}" method="POST" style="min-height:320px;" >
+            {% csrf_token %}
+            <div class="form-first">
+                <div class="personal-details">
+                    <div class="fields">
+                        <div class="input-field">
+                            <label for="property">Select Property:</label>
+                            <select name="property" id="property" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                                <option value="" selected hidden>Select Property</option>
+                                {% for property in properties %}
+                                <option value="{{ property.id }}" 
+                                    {% if property.id == utility.property.id %}selected{% endif %}>
+                                    {{ property.property_name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+    
+                        <div class="input-field">
+                            <label for="unit">Select Unit:</label>
+                            <select name="unit" id="unit" style="width:50%;height:30px;border:1px solid rgb(218, 215, 215);border-radius: 5px;font-size:12px">
+                                <option value="" selected hidden>Select Unit</option>
+                                {% for unit in units %}
+                                <option value="{{ unit.id }}"
+                                        {% if unit.id == utility.unit.id %}selected{% endif %}>
+                                    {{ unit.unit}}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+    
+                        <div class="input-field">
+                            <label for="">Item:</label>
+                            <input type="text" placeholder="Enter item" name="item" value="{{utility.item}}">
+                        </div>
+                        <div class="input-field">
+                            <label for="">Previous Readings:</label>
+                            <input type="text" placeholder="Enter previous readings" name="previousreading" value="{{utility.previous_reading}}">
+                        </div>
+                        <div class="input-field">
+                            <label for="">Current Readings:</label>
+                            <input type="text" placeholder="Enter current readings" name="currentreading" value="{{utility.current_reading}}">
+                        </div>
+                        <div class="input-field">
+                            <label for="">Date:</label>
+                            <input type="date" name="date" id="date" value="{{ utility.date|date:'Y-m-d' }}" required>
+                        </div>
+                </div>
+                <br> <br>  
+            </div>
+            <div class="submit-btn">
+                <input type="submit" name="submit" value="Update" class="submit">
+            </div>
+        </form>
+     </div>
+{% endblock %}
+
+        
+
